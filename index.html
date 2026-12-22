@@ -46,3 +46,24 @@ h1{font-size:clamp(29px,5vw,43px);line-height:1.2;letter-spacing:-1.4px;color:#0
 </main>
 </body>
 </html>
+
+/* CTA BUTTON - ALWAYS FIXED AT BOTTOM */
+.cta-button,
+.whatsapp-btn,
+.floating-cta {
+    position: fixed !important;
+    bottom: 15px !important;
+    left: 15px !important;
+    right: 15px !important;
+    width: auto !important;
+    z-index: 999999 !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin: 0 !important;
+}
+
+/* Mobile safe spacing */
+body {
+    padding-bottom: 85px !important;
+}
