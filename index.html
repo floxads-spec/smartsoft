@@ -5,65 +5,97 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Smart Soft Technologies</title>
-  /* Logo Floating Animation */
+  
+<style>
+  /* Premium Logo Animation */
 .logo {
-  animation: floatLogo 3s ease-in-out infinite;
+  width: 150px;
+  animation: logoMotion 4s ease-in-out infinite;
 }
 
-@keyframes floatLogo {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+@keyframes logoMotion {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0 transparent);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.08);
+    filter: drop-shadow(0 5px 12px #078bd033);
+  }
 }
 
-/* CTA Pulse Animation */
+/* Premium WhatsApp CTA */
 .cta {
   position: relative;
   overflow: hidden;
-  animation: pulse 2s infinite;
-  transition: transform 0.3s, background 0.3s;
+  display: block;
+  background: linear-gradient(
+    120deg, #128c40, #25d366, #128c40
+  );
+  background-size: 200% 200%;
+  color: white;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: bold;
+  animation: heartbeat 2.5s infinite,
+             gradientMove 4s ease infinite;
+  transition: transform .3s;
 }
 
-.cta:hover {
-  transform: scale(1.03);
-  background: #128c40;
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px #16a34a30;
+  }
+  15% {
+    transform: scale(1.04);
+    box-shadow: 0 0 20px #25d36670;
+  }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.02); }
+  60% { transform: scale(1); }
 }
 
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 #16a34a66; }
-  70% { box-shadow: 0 0 0 10px #16a34a00; }
-  100% { box-shadow: 0 0 0 0 #16a34a00; }
+@keyframes gradientMove {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-/* CTA Moving Shine Effect */
+/* Glossy Light Sweep */
 .cta::before {
   content: "";
   position: absolute;
   top: 0;
   left: -100%;
-  width: 50%;
+  width: 40%;
   height: 100%;
   background: linear-gradient(
-    90deg, transparent, #ffffff55, transparent
+    90deg, transparent, #ffffff88, transparent
   );
-  transform: skewX(-20deg);
-  animation: shine 3s infinite;
+  transform: skewX(-25deg);
+  animation: lightSweep 3s infinite;
   pointer-events: none;
 }
 
-@keyframes shine {
-  0%, 30% { left: -100%; }
-  70%, 100% { left: 150%; }
+@keyframes lightSweep {
+  0%, 20% { left: -100%; }
+  60%, 100% { left: 150%; }
 }
 
-/* Accessibility */
+.cta:hover {
+  animation-play-state: paused;
+  background: #128c40;
+  transform: scale(1.03);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .logo, .cta, .cta::before {
     animation: none;
     transition: none;
   }
 }
-
-<style>
 *{box-sizing:border-box}
 body{
   margin:0;
